@@ -1,708 +1,626 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Гигиена питания</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: #fefcf7;
-      color: #2d2d2d;
-      overflow-x: hidden;
-    }
-
-    /* ===== NAVBAR ===== */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(12px);
-      z-index: 1000;
-      padding: 0 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-    }
-
-    nav .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #2e7d32;
-    }
-
-    nav .logo span { color: #e65100; }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 30px;
-    }
-
-    nav ul li a {
-      text-decoration: none;
-      color: #555;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.3s;
-      position: relative;
-    }
-
-    nav ul li a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #e65100;
-      transition: width 0.3s;
-    }
-
-    nav ul li a:hover { color: #e65100; }
-    nav ul li a:hover::after { width: 100%; }
-
-    .burger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    .burger span {
-      width: 28px;
-      height: 3px;
-      background: #2e7d32;
-      border-radius: 3px;
-      transition: 0.3s;
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 20px 60px;
-      background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 50%, #fbe9e7 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(76,175,80,0.15) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      left: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255,152,0,0.12) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 700px;
-    }
-
-    .hero-emoji {
-      font-size: 5rem;
-      margin-bottom: 20px;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px); }
-    }
-
-    .hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      color: #1b5e20;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span { color: #e65100; }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: #555;
-      line-height: 1.7;
-      margin-bottom: 35px;
-    }
-
-    .hero-btn {
-      display: inline-block;
-      padding: 16px 40px;
-      background: linear-gradient(135deg, #43a047, #2e7d32);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      transition: transform 0.3s, box-shadow 0.3s;
-      box-shadow: 0 8px 25px rgba(46,125,50,0.3);
-    }
-
-    .hero-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 35px rgba(46,125,50,0.4);
-    }
-
-    /* ===== SECTIONS ===== */
-    .section {
-      padding: 80px 20px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .section-card {
-      background: #fff;
-      border-radius: 24px;
-      padding: 50px;
-      margin-bottom: 40px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-      border-left: 5px solid #43a047;
-      transition: transform 0.3s;
-    }
-
-    .section-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .section-card:nth-child(even) {
-      border-left-color: #e65100;
-    }
-
-    .section-card h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: #1b5e20;
-      margin-bottom: 20px;
-    }
-
-    .section-card p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: #444;
-      white-space: pre-wrap;
-    }
-
-    /* ===== TIPS ===== */
-    .tips-section {
-      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
-      padding: 80px 20px;
-    }
-
-    .tips-section h2 {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #1b5e20;
-      margin-bottom: 40px;
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .tip-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      transition: transform 0.3s;
-      cursor: default;
-    }
-
-    .tip-card:hover { transform: scale(1.03); }
-
-    .tip-card .tip-icon {
-      font-size: 1.8rem;
-      flex-shrink: 0;
-    }
-
-    .tip-card p {
-      font-size: 1rem;
-      color: #444;
-      line-height: 1.5;
-    }
-
-    /* ===== CALCULATOR ===== */
-    .calc-section {
-      padding: 80px 20px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .calc-section h2 {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #1b5e20;
-      margin-bottom: 30px;
-    }
-
-    .calc-box {
-      background: #fff;
-      border-radius: 24px;
-      padding: 40px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    }
-
-    .calc-box label {
-      display: block;
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 8px;
-      margin-top: 20px;
-    }
-
-    .calc-box label:first-child { margin-top: 0; }
-
-    .calc-box input, .calc-box select {
-      width: 100%;
-      padding: 14px 18px;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-family: 'Nunito', sans-serif;
-      transition: border-color 0.3s;
-      outline: none;
-    }
-
-    .calc-box input:focus, .calc-box select:focus {
-      border-color: #43a047;
-    }
-
-    .calc-btn {
-      width: 100%;
-      padding: 16px;
-      margin-top: 25px;
-      background: linear-gradient(135deg, #e65100, #ff6d00);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      font-family: 'Nunito', sans-serif;
-      cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .calc-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(230,81,0,0.3);
-    }
-
-    .calc-result {
-      margin-top: 25px;
-      padding: 20px;
-      background: #e8f5e9;
-      border-radius: 14px;
-      text-align: center;
-      display: none;
-    }
-
-    .calc-result.show { display: block; }
-
-    .calc-result .number {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #2e7d32;
-    }
-
-    .calc-result .label {
-      font-size: 0.95rem;
-      color: #555;
-      margin-top: 5px;
-    }
-
-    /* ===== QUIZ ===== */
-    .quiz-section {
-      background: linear-gradient(135deg, #fff3e0, #fbe9e7);
-      padding: 80px 20px;
-    }
-
-    .quiz-section h2 {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #bf360c;
-      margin-bottom: 30px;
-    }
-
-    .quiz-box {
-      max-width: 600px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 24px;
-      padding: 40px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    }
-
-    .quiz-question {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .quiz-option {
-      padding: 16px 20px;
-      border: 2px solid #e0e0e0;
-      border-radius: 14px;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 600;
-      font-family: 'Nunito', sans-serif;
-      background: #fff;
-      transition: all 0.3s;
-      text-align: left;
-    }
-
-    .quiz-option:hover {
-      border-color: #43a047;
-      background: #f1f8e9;
-    }
-
-    .quiz-option.correct {
-      border-color: #43a047;
-      background: #e8f5e9;
-      color: #2e7d32;
-    }
-
-    .quiz-option.wrong {
-      border-color: #e53935;
-      background: #ffebee;
-      color: #c62828;
-    }
-
-    .quiz-option:disabled { cursor: default; }
-
-    .quiz-result {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: none;
-    }
-
-    .quiz-result.show { display: block; }
-
-    /* ===== FOOTER ===== */
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      background: #1b5e20;
-      color: rgba(255,255,255,0.8);
-      font-size: 0.95rem;
-    }
-
-    /* ===== LOADING ===== */
-    .loading {
-      text-align: center;
-      padding: 60px;
-      font-size: 1.2rem;
-      color: #888;
-    }
-
-    .loading .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid #e0e0e0;
-      border-top-color: #43a047;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 15px;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      nav ul { display: none; }
-      .burger { display: flex; }
-
-      nav ul.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #fff;
-        padding: 20px 40px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        gap: 20px;
-      }
-
-      .hero h1 { font-size: 2rem; }
-      .hero p { font-size: 1rem; }
-      .section-card { padding: 30px 25px; }
-      .section-card h2 { font-size: 1.4rem; }
-      .calc-box, .quiz-box { padding: 25px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гигиена питания — интерактивный модуль</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --green-900:#1b5e20; --green-700:#2e7d32; --green-500:#43a047;
+  --green-100:#e8f5e9; --green-50:#f1f8e9;
+  --orange-700:#e65100; --orange-500:#ff6d00; --orange-100:#fff3e0;
+  --red-500:#e53935; --red-100:#ffebee;
+  --gray-50:#fafafa; --gray-100:#f5f5f5; --gray-300:#e0e0e0;
+  --gray-600:#666; --gray-800:#333;
+  --shadow:0 10px 40px rgba(0,0,0,.07);
+  --radius:20px;
+}
+
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Nunito',sans-serif;
+  background:var(--gray-50);
+  color:var(--gray-800);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  height:70px;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);
+  z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 40px;
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
+}
+nav .logo { font-weight:900; font-size:1.35rem; color:var(--green-700); }
+nav .logo span { color:var(--orange-700); }
+nav ul { list-style:none; display:flex; gap:28px; }
+nav ul li a {
+  text-decoration:none; color:var(--gray-600);
+  font-weight:700; font-size:.92rem;
+  transition:color .3s; position:relative;
+}
+nav ul li a:hover { color:var(--orange-700); }
+nav ul li a::after {
+  content:''; position:absolute; bottom:-5px; left:0;
+  width:0; height:2px; background:var(--orange-700);
+  transition:width .3s;
+}
+nav ul li a:hover::after { width:100%; }
+.burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; }
+.burger span { width:26px; height:3px; background:var(--green-700); border-radius:3px; transition:.3s; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  padding:120px 20px 60px;
+  background:linear-gradient(135deg,var(--green-100) 0%,#fff8e1 50%,var(--orange-100) 100%);
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-30%; right:-15%;
+  width:600px; height:600px;
+  background:radial-gradient(circle,rgba(76,175,80,.18),transparent 70%);
+  border-radius:50%;
+}
+.hero::after {
+  content:''; position:absolute; bottom:-25%; left:-10%;
+  width:500px; height:500px;
+  background:radial-gradient(circle,rgba(255,109,0,.14),transparent 70%);
+  border-radius:50%;
+}
+.hero-content { position:relative; z-index:1; max-width:850px; }
+.hero-emoji { font-size:5.5rem; margin-bottom:20px; animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.hero h1 {
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900; color:var(--green-900);
+  line-height:1.2; margin-bottom:18px;
+}
+.hero h1 span { color:var(--orange-700); }
+.hero .subtitle {
+  font-size:1.15rem; color:var(--gray-600);
+  max-width:700px; margin:0 auto 25px; font-weight:600;
+}
+.hero .summary {
+  font-size:1rem; color:#555; line-height:1.7;
+  max-width:750px; margin:0 auto 35px;
+  background:rgba(255,255,255,.7); padding:20px 25px;
+  border-radius:16px; border-left:4px solid var(--green-500);
+}
+.hero-btn {
+  display:inline-block; padding:16px 40px;
+  background:linear-gradient(135deg,var(--green-500),var(--green-700));
+  color:#fff; text-decoration:none; border-radius:50px;
+  font-weight:800; font-size:1.05rem;
+  transition:transform .3s, box-shadow .3s;
+  box-shadow:0 8px 25px rgba(46,125,50,.35);
+}
+.hero-btn:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(46,125,50,.45); }
+
+/* ===== LAYOUT ===== */
+.container { max-width:1000px; margin:0 auto; padding:80px 20px; }
+.section-title {
+  font-size:2rem; font-weight:900; color:var(--green-900);
+  margin-bottom:12px;
+}
+.section-title .num { color:var(--orange-700); margin-right:8px; }
+.section-subtitle { color:var(--gray-600); font-size:1.05rem; margin-bottom:35px; }
+
+/* ===== CARDS ===== */
+.cards { display:grid; gap:20px; }
+.card {
+  background:#fff; border-radius:var(--radius);
+  padding:30px 35px; box-shadow:var(--shadow);
+  border-left:5px solid var(--green-500);
+  transition:transform .3s, box-shadow .3s;
+}
+.card:hover { transform:translateY(-4px); box-shadow:0 15px 50px rgba(0,0,0,.1); }
+.card:nth-child(even) { border-left-color:var(--orange-500); }
+.card h3 {
+  font-size:1.2rem; font-weight:800; color:var(--green-900);
+  margin-bottom:12px; display:flex; align-items:center; gap:10px;
+}
+.card h3::before {
+  content:''; width:8px; height:8px;
+  background:var(--orange-500); border-radius:50%; flex-shrink:0;
+}
+.card p { color:#444; line-height:1.75; }
+
+/* ===== KEY POINT ===== */
+.key-point {
+  background:linear-gradient(135deg,var(--green-100),#fff8e1);
+  border-radius:var(--radius); padding:28px 32px;
+  margin-bottom:30px; border-left:5px solid var(--orange-700);
+  font-weight:700; color:var(--green-900); font-size:1.05rem;
+}
+.key-point::before { content:'💡 '; font-size:1.2rem; }
+
+/* ===== DEFINITION / OUTBREAK ===== */
+.info-block {
+  background:#fff; border-radius:var(--radius);
+  padding:28px 32px; margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.info-block.def { border-top:5px solid var(--green-500); }
+.info-block.out { border-top:5px solid var(--orange-500); }
+.info-block .label {
+  font-size:.85rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:1px; color:var(--orange-700); margin-bottom:10px;
+}
+.info-block.def .label { color:var(--green-700); }
+.info-block p { color:#444; line-height:1.75; }
+
+/* ===== TIMELINE (investigation) ===== */
+.timeline { position:relative; padding-left:40px; }
+.timeline::before {
+  content:''; position:absolute; left:15px; top:10px; bottom:10px;
+  width:3px; background:linear-gradient(var(--green-500),var(--orange-500));
+  border-radius:3px;
+}
+.timeline .step {
+  position:relative; background:#fff; border-radius:var(--radius);
+  padding:25px 30px; margin-bottom:20px; box-shadow:var(--shadow);
+  transition:transform .3s;
+}
+.timeline .step:hover { transform:translateX(8px); }
+.timeline .step::before {
+  content:attr(data-num);
+  position:absolute; left:-40px; top:25px;
+  width:32px; height:32px; border-radius:50%;
+  background:linear-gradient(135deg,var(--green-500),var(--green-700));
+  color:#fff; font-weight:900; font-size:.95rem;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(46,125,50,.35);
+}
+.timeline .step:nth-child(even)::before {
+  background:linear-gradient(135deg,var(--orange-500),var(--orange-700));
+  box-shadow:0 4px 12px rgba(230,81,0,.35);
+}
+.timeline .step p { color:#444; line-height:1.75; }
+
+/* ===== QUIZ ===== */
+.quiz-section {
+  background:linear-gradient(135deg,var(--orange-100),var(--green-100));
+  padding:80px 20px;
+}
+.quiz-wrap { max-width:750px; margin:0 auto; }
+.quiz-section h2 {
+  text-align:center; font-size:2rem; font-weight:900;
+  color:var(--green-900); margin-bottom:10px;
+}
+.quiz-section .quiz-sub { text-align:center; color:var(--gray-600); margin-bottom:30px; }
+.progress-bar {
+  height:10px; background:rgba(255,255,255,.7); border-radius:10px;
+  overflow:hidden; margin-bottom:25px;
+}
+.progress-fill {
+  height:100%; background:linear-gradient(90deg,var(--green-500),var(--orange-500));
+  width:0%; transition:width .5s;
+}
+.quiz-card {
+  background:#fff; border-radius:var(--radius);
+  padding:40px; box-shadow:var(--shadow);
+}
+.quiz-q {
+  font-size:1.2rem; font-weight:800; color:var(--green-900);
+  margin-bottom:25px; line-height:1.5;
+}
+.quiz-q .q-num {
+  display:inline-block; background:var(--orange-700); color:#fff;
+  width:32px; height:32px; border-radius:50%;
+  text-align:center; line-height:32px; font-size:.95rem;
+  margin-right:10px;
+}
+.quiz-options { display:flex; flex-direction:column; gap:12px; }
+.quiz-opt {
+  padding:16px 22px; border:2px solid var(--gray-300);
+  border-radius:14px; cursor:pointer;
+  font-size:1rem; font-weight:600; font-family:'Nunito',sans-serif;
+  background:#fff; transition:all .3s; text-align:left;
+}
+.quiz-opt:hover:not(:disabled) { border-color:var(--green-500); background:var(--green-50); }
+.quiz-opt.correct { border-color:var(--green-500); background:var(--green-100); color:var(--green-900); }
+.quiz-opt.wrong { border-color:var(--red-500); background:var(--red-100); color:#c62828; }
+.quiz-opt:disabled { cursor:default; }
+.quiz-explain {
+  margin-top:20px; padding:18px 22px;
+  background:var(--green-50); border-radius:14px;
+  border-left:4px solid var(--green-500);
+  color:var(--green-900); font-size:.98rem; line-height:1.6;
+  display:none;
+}
+.quiz-explain.show { display:block; animation:fadeIn .4s; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.quiz-nav { display:flex; justify-content:space-between; align-items:center; margin-top:25px; }
+.quiz-nav button {
+  padding:12px 28px; border:none; border-radius:50px;
+  font-weight:800; font-family:'Nunito',sans-serif; font-size:.95rem;
+  cursor:pointer; transition:all .3s;
+}
+.quiz-nav .next {
+  background:linear-gradient(135deg,var(--orange-500),var(--orange-700));
+  color:#fff; box-shadow:0 6px 18px rgba(230,81,0,.3);
+}
+.quiz-nav .next:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(230,81,0,.4); }
+.quiz-nav .next:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.quiz-counter { color:var(--gray-600); font-weight:700; font-size:.95rem; }
+.quiz-final {
+  text-align:center; padding:40px;
+}
+.quiz-final .score {
+  font-size:4rem; font-weight:900;
+  background:linear-gradient(135deg,var(--green-500),var(--orange-500));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.quiz-final .msg { font-size:1.2rem; color:var(--gray-800); margin:15px 0 25px; font-weight:700; }
+.quiz-final .restart {
+  padding:14px 35px; background:linear-gradient(135deg,var(--green-500),var(--green-700));
+  color:#fff; border:none; border-radius:50px;
+  font-weight:800; font-family:'Nunito',sans-serif; font-size:1rem;
+  cursor:pointer; transition:transform .3s;
+}
+.quiz-final .restart:hover { transform:translateY(-2px); }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align:center; padding:35px 20px;
+  background:var(--green-900); color:rgba(255,255,255,.8);
+  font-size:.92rem;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  text-align:center; padding:80px 20px;
+}
+.loading .spinner {
+  width:50px; height:50px;
+  border:5px solid var(--gray-300); border-top-color:var(--green-500);
+  border-radius:50%; animation:spin .8s linear infinite;
+  margin:0 auto 20px;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.loading p { color:var(--gray-600); font-weight:600; }
+
+.error-box {
+  background:var(--red-100); color:#c62828;
+  padding:25px 30px; border-radius:var(--radius);
+  text-align:center; font-weight:700;
+  border-left:5px solid var(--red-500);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px) {
+  nav ul { display:none; }
+  .burger { display:flex; }
+  nav ul.open {
+    display:flex; flex-direction:column;
+    position:absolute; top:70px; left:0; right:0;
+    background:#fff; padding:20px 40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1); gap:20px;
+  }
+  .hero { padding:100px 20px 50px; }
+  .container { padding:50px 20px; }
+  .section-title { font-size:1.5rem; }
+  .card, .info-block, .timeline .step, .quiz-card { padding:22px; }
+  .timeline { padding-left:35px; }
+  .timeline .step::before { left:-35px; width:28px; height:28px; font-size:.85rem; }
+}
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="logo">🥗 Гигиена<span>Питания</span></div>
-    <ul id="nav-list"></ul>
-    <button class="burger" onclick="document.getElementById('nav-list').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+<nav>
+  <div class="logo">🥗 Гигиена<span>Питания</span></div>
+  <ul id="nav-list"></ul>
+  <button class="burger" onclick="document.getElementById('nav-list').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-emoji">🍎🥦🥕</div>
-      <h1 id="hero-title">Загрузка...</h1>
-      <p id="hero-desc"></p>
-      <a href="#section1" class="hero-btn">Начать изучение →</a>
-    </div>
-  </section>
+<div id="app">
+  <div class="loading"><div class="spinner"></div><p>Загрузка учебного модуля…</p></div>
+</div>
 
-  <!-- SECTIONS -->
-  <div class="section" id="sections-container">
-    <div class="loading"><div class="spinner"></div>Загрузка контента...</div>
-  </div>
+<footer id="footer">© 2026 Гигиена питания · Учебный интерактивный модуль</footer>
 
-  <!-- TIPS -->
-  <section class="tips-section" id="tips-section" style="display:none;">
-    <h2>💡 Полезные советы</h2>
-    <div class="tips-grid" id="tips-grid"></div>
-  </section>
+<script>
+/* ============================================================
+   ПАРСЕР .txt ФАЙЛА
+   ============================================================ */
+const FILE_NAME = 'gigiena_pitaniya_interactive.txt';
 
-  <!-- CALCULATOR -->
-  <section class="calc-section" id="calc-section">
-    <h2>⚖️ Калькулятор калорий</h2>
-    <div class="calc-box">
-      <label>Вес (кг)</label>
-      <input type="number" id="calc-weight" placeholder="Например: 65" min="30" max="200">
+async function loadAndParse() {
+  const res = await fetch('./' + FILE_NAME);
+  if (!res.ok) throw new Error('Не удалось загрузить ' + FILE_NAME);
+  const text = await res.text();
+  return parse(text);
+}
 
-      <label>Рост (см)</label>
-      <input type="number" id="calc-height" placeholder="Например: 170" min="100" max="250">
+function parse(text) {
+  const sections = [];
+  const quizzes = [];
 
-      <label>Возраст</label>
-      <input type="number" id="calc-age" placeholder="Например: 25" min="10" max="100">
+  // Разбиваем по маркерам [SECTION: ...] и [QUIZ: ...]
+  const blocks = text.split(/(?=\[(?:SECTION|QUIZ):)/).filter(b => b.trim());
 
-      <label>Пол</label>
-      <select id="calc-gender">
-        <option value="male">Мужской</option>
-        <option value="female">Женский</option>
-      </select>
+  blocks.forEach(block => {
+    const secMatch = block.match(/^\[SECTION:\s*(\w+)\]\s*$/m);
+    const quizMatch = block.match(/^\[QUIZ:\s*(\w+)\]\s*$/m);
 
-      <label>Активность</label>
-      <select id="calc-activity">
-        <option value="1.2">Минимальная (сидячий образ жизни)</option>
-        <option value="1.375">Лёгкая (1–3 тренировки в неделю)</option>
-        <option value="1.55">Средняя (3–5 тренировок в неделю)</option>
-        <option value="1.725">Высокая (6–7 тренировок в неделю)</option>
-        <option value="1.9">Очень высокая (тяжёлый физический труд)</option>
-      </select>
+    if (secMatch) {
+      const key = secMatch[1];
+      const body = block.replace(/^\[SECTION:\s*\w+\]\s*/m, '');
+      const s = { key, title:'', subtitle:'', summary:'', keyPoint:'', definition:'', outbreak:'', items:[], steps:[] };
 
-      <button class="calc-btn" onclick="calculateCalories()">Рассчитать</button>
+      body.split('\n').forEach(line => {
+        line = line.trim();
+        if (!line) return;
 
-      <div class="calc-result" id="calc-result">
-        <div class="number" id="calc-kcal">—</div>
-        <div class="label">ккал в день для поддержания веса</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUIZ -->
-  <section class="quiz-section" id="quiz-section" style="display:none;">
-    <h2>🧠 Проверь свои знания</h2>
-    <div class="quiz-box">
-      <div class="quiz-question" id="quiz-question"></div>
-      <div class="quiz-options" id="quiz-options"></div>
-      <div class="quiz-result" id="quiz-result"></div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer id="footer"></footer>
-
-  <script>
-    // ===== ЗАГРУЗКА ДАННЫХ =====
-    fetch('./data.json')
-      .then(r => { if (!r.ok) throw new Error('Не удалось загрузить data.json'); return r.json(); })
-      .then(data => renderSite(data))
-      .catch(err => {
-        document.getElementById('sections-container').innerHTML =
-          `<div class="loading" style="color:#e53935;">❌ ${err.message}<br>Убедитесь, что файл data.json находится рядом с index.html</div>`;
+        if (line.startsWith('TITLE:')) s.title = line.replace(/^TITLE:\s*/, '');
+        else if (line.startsWith('SUBTITLE:')) s.subtitle = line.replace(/^SUBTITLE:\s*/, '');
+        else if (line.startsWith('SUMMARY:')) s.summary = line.replace(/^SUMMARY:\s*/, '');
+        else if (line.startsWith('KEY_POINT:')) s.keyPoint = line.replace(/^KEY_POINT:\s*/, '');
+        else if (line.startsWith('DEFINITION:')) s.definition = line.replace(/^DEFINITION:\s*/, '');
+        else if (line.startsWith('OUTBREAK_SIGNS:')) s.outbreak = line.replace(/^OUTBREAK_SIGNS:\s*/, '');
+        else if (line.startsWith('ITEM:')) {
+          const m = line.replace(/^ITEM:\s*/, '');
+          const [name, ...rest] = m.split('|');
+          s.items.push({ name: name.trim(), text: rest.join('|').trim() });
+        }
+        else if (line.startsWith('STEP:')) {
+          const m = line.replace(/^STEP:\s*/, '');
+          const [num, ...rest] = m.split('|');
+          s.steps.push({ num: num.trim(), text: rest.join('|').trim() });
+        }
       });
 
-    function renderSite(data) {
-      // Навигация
-      const navList = document.getElementById('nav-list');
-      if (data.nav) {
-        data.nav.forEach(item => {
-          const li = document.createElement('li');
-          li.innerHTML = `<a href="#${item.toLowerCase().replace(/\s/g,'')}">${item}</a>`;
-          navList.appendChild(li);
-        });
-      }
+      sections.push(s);
+    }
+    else if (quizMatch) {
+      const num = quizMatch[1];
+      const body = block.replace(/^\[QUIZ:\s*\w+\]\s*/m, '');
+      const q = { num, q:'', options:{}, correct:'', explain:'' };
 
-      // Hero
-      if (data.hero) {
-        document.getElementById('hero-title').innerHTML = data.hero.title;
-        document.getElementById('hero-desc').textContent = data.hero.description;
-      }
-
-      // Секции
-      const container = document.getElementById('sections-container');
-      container.innerHTML = '';
-      let sectionIndex = 1;
-      for (const key in data) {
-        if (key.startsWith('section') && data[key].title) {
-          const card = document.createElement('div');
-          card.className = 'section-card';
-          card.id = `section${sectionIndex}`;
-          card.innerHTML = `
-            <h2>${data[key].title}</h2>
-            <p>${data[key].text}</p>
-          `;
-          container.appendChild(card);
-          sectionIndex++;
+      body.split('\n').forEach(line => {
+        line = line.trim();
+        if (!line) return;
+        if (line.startsWith('Q:')) q.q = line.replace(/^Q:\s*/, '');
+        else if (/^[A-C]:\s*/.test(line)) {
+          const k = line[0];
+          q.options[k] = line.replace(/^[A-C]:\s*/, '');
         }
-      }
+        else if (line.startsWith('CORRECT:')) q.correct = line.replace(/^CORRECT:\s*/, '').trim();
+        else if (line.startsWith('EXPLAIN:')) q.explain = line.replace(/^EXPLAIN:\s*/, '');
+      });
 
-      // Советы
-      if (data.tips && data.tips.length) {
-        document.getElementById('tips-section').style.display = 'block';
-        const icons = ['✅', '🥤', '🍽️', '🏷️', '👨‍🍳', '🥗', '💧', '🍇'];
-        const grid = document.getElementById('tips-grid');
-        data.tips.forEach((tip, i) => {
-          const card = document.createElement('div');
-          card.className = 'tip-card';
-          card.innerHTML = `<span class="tip-icon">${icons[i % icons.length]}</span><p>${tip}</p>`;
-          grid.appendChild(card);
+      quizzes.push(q);
+    }
+  });
+
+  return { sections, quizzes };
+}
+
+/* ============================================================
+   РЕНДЕРИНГ
+   ============================================================ */
+function render(data) {
+  const app = document.getElementById('app');
+  const navList = document.getElementById('nav-list');
+  const { sections, quizzes } = data;
+
+  // Навигация (пропускаем intro, добавляем quiz)
+  const navItems = [];
+  sections.forEach((s, i) => {
+    if (s.key !== 'intro') navItems.push({ id: 'sec-' + s.key, label: s.title.replace(/^\d+\.\s*/, '').slice(0, 30) + (s.title.replace(/^\d+\.\s*/, '').length > 30 ? '…' : '') });
+  });
+  if (quizzes.length) navItems.push({ id: 'quiz', label: 'Тренажёр' });
+
+  navItems.forEach(n => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${n.id}">${n.label}</a>`;
+    navList.appendChild(li);
+  });
+
+  let html = '';
+
+  // ===== HERO (intro) =====
+  const intro = sections.find(s => s.key === 'intro');
+  if (intro) {
+    html += `
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-emoji">🍎🥦🥕</div>
+          <h1>${intro.title}</h1>
+          ${intro.subtitle ? `<p class="subtitle">${intro.subtitle}</p>` : ''}
+          ${intro.summary ? `<p class="summary">${intro.summary}</p>` : ''}
+          <a href="#sec-laws" class="hero-btn">Начать изучение →</a>
+        </div>
+      </section>
+    `;
+  }
+
+  // ===== СЕКЦИИ =====
+  sections.forEach(s => {
+    if (s.key === 'intro') return;
+
+    // Заголовок секции
+    const titleMatch = s.title.match(/^(\d+)\.\s*(.+)$/);
+    const num = titleMatch ? titleMatch[1] : '';
+    const titleText = titleMatch ? titleMatch[2] : s.title;
+
+    html += `<section class="container" id="sec-${s.key}">`;
+    html += `<h2 class="section-title"><span class="num">${num}.</span>${titleText}</h2>`;
+
+    // KEY_POINT
+    if (s.keyPoint) html += `<div class="key-point">${s.keyPoint}</div>`;
+
+    // DEFINITION / OUTBREAK
+    if (s.definition) {
+      html += `<div class="info-block def"><div class="label">Определение</div><p>${s.definition}</p></div>`;
+    }
+    if (s.outbreak) {
+      html += `<div class="info-block out"><div class="label">Признаки вспышки</div><p>${s.outbreak}</p></div>`;
+    }
+
+    // ITEMS — карточки
+    if (s.items.length) {
+      html += `<div class="cards">`;
+      s.items.forEach(it => {
+        html += `<div class="card"><h3>${it.name}</h3><p>${it.text}</p></div>`;
+      });
+      html += `</div>`;
+    }
+
+    // STEPS — timeline
+    if (s.steps.length) {
+      html += `<div class="timeline">`;
+      s.steps.forEach(st => {
+        html += `<div class="step" data-num="${st.num}"><p>${st.text}</p></div>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `</section>`;
+  });
+
+  // ===== QUIZ =====
+  if (quizzes.length) {
+    html += `
+      <section class="quiz-section" id="quiz">
+        <div class="quiz-wrap">
+          <h2>🧠 Тренажёр знаний</h2>
+          <p class="quiz-sub">Проверьте усвоение материала — ${quizzes.length} вопросов</p>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="quiz-card" id="quiz-card"></div>
+        </div>
+      </section>
+    `;
+  }
+
+  app.innerHTML = html;
+
+  // Инициализация квиза
+  if (quizzes.length) initQuiz(quizzes);
+
+  // Плавная прокрутка + закрытие меню
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior:'smooth' });
+      document.getElementById('nav-list').classList.remove('open');
+    });
+  });
+}
+
+/* ============================================================
+   КВИЗ-ДВИЖОК
+   ============================================================ */
+function initQuiz(quizzes) {
+  let idx = 0;
+  let score = 0;
+  const card = document.getElementById('quiz-card');
+  const fill = document.getElementById('progress-fill');
+
+  function renderQ() {
+    const q = quizzes[idx];
+    fill.style.width = ((idx) / quizzes.length * 100) + '%';
+
+    const opts = Object.entries(q.options).map(([k, v]) =>
+      `<button class="quiz-opt" data-k="${k}"><b>${k}.</b> ${v}</button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="quiz-q"><span class="q-num">${idx + 1}</span>${q.q}</div>
+      <div class="quiz-options">${opts}</div>
+      <div class="quiz-explain" id="explain"></div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">${idx + 1} / ${quizzes.length}</span>
+        <button class="next" id="next-btn" disabled>Далее →</button>
+      </div>
+    `;
+
+    card.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.k;
+        const correct = k === q.correct;
+        if (correct) score++;
+
+        card.querySelectorAll('.quiz-opt').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.k === q.correct) b.classList.add('correct');
+          else if (b.dataset.k === k) b.classList.add('wrong');
         });
-      }
 
-      // Квиз
-      if (data.quiz) {
-        document.getElementById('quiz-section').style.display = 'block';
-        document.getElementById('quiz-question').textContent = data.quiz.question;
-        const optsContainer = document.getElementById('quiz-options');
-        data.quiz.options.forEach((opt, i) => {
-          const btn = document.createElement('button');
-          btn.className = 'quiz-option';
-          btn.textContent = opt;
-          btn.onclick = () => checkAnswer(i, data.quiz.correct, btn, optsContainer);
-          optsContainer.appendChild(btn);
-        });
-      }
+        const ex = document.getElementById('explain');
+        ex.textContent = q.explain;
+        ex.classList.add('show');
 
-      // Footer
-      if (data.footer) {
-        document.getElementById('footer').textContent = data.footer;
-      }
-    }
-
-    // ===== КАЛЬКУЛЯТОР =====
-    function calculateCalories() {
-      const w = parseFloat(document.getElementById('calc-weight').value);
-      const h = parseFloat(document.getElementById('calc-height').value);
-      const a = parseFloat(document.getElementById('calc-age').value);
-      const gender = document.getElementById('calc-gender').value;
-      const activity = parseFloat(document.getElementById('calc-activity').value);
-
-      if (!w || !h || !a) {
-        alert('Заполните все поля!');
-        return;
-      }
-
-      // Формула Миффлина-Сан Жеора
-      let bmr;
-      if (gender === 'male') {
-        bmr = 10 * w + 6.25 * h - 5 * a + 5;
-      } else {
-        bmr = 10 * w + 6.25 * h - 5 * a - 161;
-      }
-
-      const kcal = Math.round(bmr * activity);
-      document.getElementById('calc-kcal').textContent = kcal;
-      document.getElementById('calc-result').classList.add('show');
-    }
-
-    // ===== КВИЗ =====
-    function checkAnswer(selected, correct, btn, container) {
-      const buttons = container.querySelectorAll('.quiz-option');
-      buttons.forEach(b => b.disabled = true);
-
-      const result = document.getElementById('quiz-result');
-
-      if (selected === correct) {
-        btn.classList.add('correct');
-        result.textContent = '✅ Правильно! Отлично!';
-        result.style.background = '#e8f5e9';
-        result.style.color = '#2e7d32';
-      } else {
-        btn.classList.add('wrong');
-        buttons[correct].classList.add('correct');
-        result.textContent = '❌ Неправильно. Правильный ответ выделен зелёным.';
-        result.style.background = '#ffebee';
-        result.style.color = '#c62828';
-      }
-
-      result.classList.add('show');
-    }
-
-    // Плавная прокрутка
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('nav-list').classList.remove('open');
+        const nb = document.getElementById('next-btn');
+        nb.disabled = false;
+        nb.textContent = idx === quizzes.length - 1 ? 'Результат' : 'Далее →';
       });
     });
-  </script>
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      idx++;
+      if (idx < quizzes.length) renderQ();
+      else showFinal();
+    });
+  }
+
+  function showFinal() {
+    fill.style.width = '100%';
+    const pct = Math.round(score / quizzes.length * 100);
+    let msg = '';
+    if (pct === 100) msg = '🏆 Превосходно! Материал усвоен полностью.';
+    else if (pct >= 75) msg = '👍 Хороший результат! Есть небольшие пробелы.';
+    else if (pct >= 50) msg = '📚 Неплохо, но стоит повторить разделы.';
+    else msg = '💪 Рекомендуем пройти модуль ещё раз.';
+
+    card.innerHTML = `
+      <div class="quiz-final">
+        <div class="score">${score} / ${quizzes.length}</div>
+        <div class="msg">${msg}</div>
+        <button class="restart" id="restart">Пройти ещё раз</button>
+      </div>
+    `;
+    document.getElementById('restart').addEventListener('click', () => {
+      idx = 0; score = 0; renderQ();
+    });
+  }
+
+  renderQ();
+}
+
+/* ============================================================
+   ЗАПУСК
+   ============================================================ */
+loadAndParse()
+  .then(render)
+  .catch(err => {
+    document.getElementById('app').innerHTML = `
+      <div class="container">
+        <div class="error-box">
+          ❌ ${err.message}<br><br>
+          Убедитесь, что файл <b>${FILE_NAME}</b> лежит в той же папке, что и index.html.<br>
+          При открытии через <code>file://</code> браузер может блокировать fetch — используйте локальный сервер (VS Code Live Server, Python: <code>python -m http.server</code>).
+        </div>
+      </div>
+    `;
+  });
+</script>
 </body>
 </html>
